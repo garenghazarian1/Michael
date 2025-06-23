@@ -122,13 +122,16 @@ function RSVPFormContent() {
   };
 
   const generateGoogleCalendarLink = () => {
-    const eventTitle = encodeURIComponent("Ani & Agati's Baptism");
+    const eventTitle = encodeURIComponent("Միքայելի մկրտություն"); // Michael's Baptism
     const eventDetails = encodeURIComponent(
-      "Join us to celebrate the baptism of Ani & Agati! 🎉"
+      "Միացեք մեզ՝ նշելու Միքայելի մկրտությունը՝ սիրով ու օրհնությամբ լի օրվա համար։"
     );
-    const location = encodeURIComponent("Etchmiadzin Cathedral, Armenia");
-    const startDateTime = "20250730T100000Z";
-    const endDateTime = "20250730T140000Z";
+    const location = encodeURIComponent(
+      "Vriezenveenseweg 174, Almelo, Netherlands"
+    );
+    const startDateTime = "20250720T120000Z"; // 14:00 Netherlands = 12:00 UTC
+    const endDateTime = "20250720T160000Z"; // 18:00 Netherlands = 16:00 UTC
+
     return `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${location}&dates=${startDateTime}/${endDateTime}`;
   };
 
