@@ -1,0 +1,294 @@
+/* Full-screen container */
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  /* background: rgba(255, 255, 255, 0.85); */
+  /* backdrop-filter: blur(10px); */
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+  /* margin: 1rem; */
+  background: linear-gradient(to bottom, #03407a, #032536);
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("/001.png"),
+    /* Add a subtle cross pattern */
+      radial-gradient(circle at 50% 50%, rgba(255, 223, 80, 0.2), transparent);
+  background-size: 200px 200px, cover;
+  /* background-repeat: repeat, no-repeat; */
+  background-position: center, center;
+  opacity: 0.1;
+  z-index: -20;
+}
+
+/* Make the form appear smoothly */
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Required Fields Notice */
+.requiredNotice {
+  font-size: 0.8rem;
+  text-align: center;
+  color: #d9534f;
+  margin-bottom: 0.5rem;
+}
+
+/* Title */
+.title {
+  font-size: 1.1rem;
+  font-weight: lighter;
+  color: #ffffff;
+  text-align: center;
+  margin: 1rem 0rem;
+}
+
+/* Form */
+.form {
+  width: 90%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  /* backdrop-filter: blur(8px); */
+}
+
+/* Labels */
+.label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000000;
+  margin-top: 10px;
+}
+
+/* Required Star */
+.required {
+  color: #d9534f;
+}
+
+/* Input Fields */
+.input {
+  width: 80%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 2px solid #b87d6b;
+  font-size: 0.5rem;
+  transition: all 0.3s ease-in-out;
+  color: black;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #7d4a48;
+  box-shadow: 0 0 8px rgba(125, 74, 72, 0.5);
+}
+
+/* Textarea */
+.textarea {
+  width: 80%;
+  height: 50px;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 2px solid #b87d6b;
+  font-size: 0.5rem;
+  resize: vertical;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: black;
+}
+
+/* Submit Button */
+.button {
+  width: 80%;
+  padding: 8px;
+  /* background-color: #b87d6b; */
+  background-color: rgba(22, 3, 38, 0.9);
+
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.button:hover {
+  background-color: #7d4a48;
+}
+
+.confirmationContainer {
+  width: 92%;
+  max-width: 480px;
+  margin-top: 2rem;
+  padding: 1rem;
+  /* background: linear-gradient(135deg, #fffdf9, #fef8ed); */
+  /* border-radius: 16px;
+  border: 1px solid #e8dac2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: fadeSlideUp 0.6s ease-out;
+}
+
+.confirmation {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e6a80b;
+  /* background: rgba(39, 174, 96, 0.12); */
+  padding: 0.8rem 1.2rem;
+  /* border-radius: 10px;
+  border: 1px solid #ccebd8; */
+}
+.downloadContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendarButton {
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border-radius: 10px;
+  background-color: #f4c542;
+  color: #4e342e;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e8c778;
+}
+
+.calendarButton:hover {
+  background-color: #e5b62c;
+  color: #fffaf3;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.keyboardOpen {
+  padding-bottom: 100px;
+}
+
+/* loading ? t("pdfGenerating") : `📄 ${t("pdfDownloadButton")}` */
+
+/* ✅ Mobile Responsiveness */
+@media (max-width: 480px) {
+  .container {
+    justify-content: flex-start;
+  }
+  .confirmationContainer {
+    max-width: 90%;
+    padding: 0.8rem;
+  }
+
+  .confirmation {
+    font-size: 0.8rem;
+    padding: 0.5rem;
+  }
+
+  .confirmationContainer a {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+  .form {
+    width: 95%;
+  }
+
+  .title {
+    font-size: 0.8rem;
+  }
+  .label {
+    font-size: 0.8rem;
+  }
+}
+
+/* 🗓 Google Calendar Button */
+.calendarButton {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 18px;
+  color: #e67300;
+
+  color: white;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  text-align: center;
+}
+
+.calendarButton:hover {
+  background: #357ae8;
+}
+
+/* ✅ iPhone SE Optimization (320px) */
+@media (max-width: 320px) {
+  .container {
+    padding: 1rem 0.5rem;
+    justify-content: flex-start;
+  }
+
+  .title {
+    font-size: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .form {
+    width: 100%;
+    padding: 0.6rem;
+  }
+
+  .label {
+    font-size: 0.75rem;
+    margin-top: 0.6rem;
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+
+  .button {
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 10px;
+  }
+
+  .confirmationContainer {
+    padding: 0.6rem;
+  }
+
+  .confirmation {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .calendarButton {
+    font-size: 0.85rem;
+    padding: 10px 14px;
+  }
+}

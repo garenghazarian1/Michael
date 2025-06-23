@@ -1,0 +1,288 @@
+/* 🌍 Full-Screen Scroll Container */
+.scrollContainer {
+  width: 100vw;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.section {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.section1 {
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🎉 Welcome Screen */
+.welcomeScreen {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    #03407a,
+    #032536
+  ); /* Soft boyish blue */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1000;
+  opacity: 1;
+  animation: fadeOut 8s ease-in-out forwards;
+  transition: opacity 3s ease-in-out;
+  overflow: hidden;
+}
+
+/* ✨ Animated Welcome Text */
+
+/* 🎉 Guest Name Styling */
+.welcomeTitleName {
+  position: absolute;
+  top: 10%; /* ✅ Adjusted positioning */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  opacity: 0;
+  animation: fadeInScale 1.5s ease-out forwards;
+  white-space: nowrap; /* ✅ Prevents text from wrapping */
+  z-index: 10; /* ✅ Ensures it's above other elements */
+}
+
+/* 🌟 Fade-in and Scale Animation */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* 📱 Responsive Design for Mobile */
+@media (max-width: 480px) {
+  .welcomeTitleName {
+    font-size: 1.5rem;
+    top: 12%;
+  }
+}
+
+@media (max-width: 370px) {
+  .welcomeTitleName {
+    font-size: 1.5rem;
+    top: 12%;
+  }
+}
+
+.welcomeTitle1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: fadeSlideDown 1s ease-out forwards;
+}
+
+.welcomeTitle2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: gold;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: fadeSlideRight 1.5s ease-out 1.5s forwards;
+}
+
+.welcomeTitle3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(50px);
+  animation: fadeSlideLeft 1.5s ease-out 3s forwards;
+}
+
+.welcomeText {
+  font-size: 1rem;
+  color: #e2e2e2;
+  max-width: 80%;
+  margin-top: 0.5rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeSlideUp 2s ease-out 4.5s forwards;
+}
+
+/* 🏆 Text Animations */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🎊 Confetti Falling Effect */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: gold;
+  opacity: 0.7;
+  border-radius: 50%;
+  animation: confettiFall linear infinite;
+}
+
+/* ✨ Sparkles Floating Effect */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255, 223, 80, 0.7);
+  opacity: 0.5;
+  border-radius: 50%;
+  animation: sparkleFloat linear infinite;
+}
+
+/* 🎊 Confetti Falling Animation */
+@keyframes confettiFall {
+  from {
+    transform: translateY(-100vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+/* ✨ Sparkles Floating Animation */
+@keyframes sparkleFloat {
+  from {
+    transform: translateY(-10px) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(10px) scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+/* 🏆 Smooth Fade Out for Welcome Screen */
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.3;
+    visibility: hidden;
+  }
+}
+
+/* 🔽 Responsive Design for Mobile (370px & Below) */
+@media (max-width: 370px) {
+  .welcomeTitleName {
+    font-size: 1.5rem;
+  }
+  .welcomeTitle1 {
+    font-size: 1.2rem;
+  }
+
+  .welcomeTitle2 {
+    font-size: 1.5rem;
+  }
+
+  .welcomeTitle3 {
+    font-size: 1.2rem;
+  }
+
+  .welcomeText {
+    font-size: 0.9rem;
+  }
+}
+
+/* images */
+.cornerTopLeft {
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 40vw;
+  height: auto;
+  z-index: 5;
+}
+
+.cornerBottomRight {
+  position: absolute;
+  bottom: 0;
+  right: -10px;
+  width: 40vw;
+  height: auto;
+  z-index: 5;
+}
+
+/* Optional responsive tweak */
+@media (max-width: 480px) {
+  .cornerTopLeft,
+  .cornerBottomRight {
+    width: 40vw;
+  }
+}

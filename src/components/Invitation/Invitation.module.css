@@ -1,0 +1,263 @@
+.card {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  overflow-x: hidden;
+  margin-top: 1rem;
+}
+
+.invitationImage {
+  width: 100px;
+  height: auto;
+}
+
+.decorativeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  background: url("/001.png");
+  background-size: cover;
+  overflow: hidden;
+  width: 360px;
+  height: 360px;
+  margin-top: 1rem;
+}
+
+.decorativeShape {
+  border-radius: 50%;
+  background: rgba(203, 180, 2, 0.2);
+  border: 5px solid rgb(249, 180, 7);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.person {
+  border-radius: 50%;
+  width: 290px;
+  height: 290px;
+  object-fit: cover;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.fadeIn {
+  opacity: 1;
+}
+
+.fadeOut {
+  opacity: 0;
+}
+
+.title {
+  text-align: center;
+  font-size: 200%;
+  font-family: "Dzeragir", sans-serif;
+  font-weight: 400;
+  color: #e67300;
+  text-shadow: 1px 1px 6px rgba(255, 182, 193, 0.4);
+  margin: 1rem 0rem;
+}
+
+.celebrationBackground {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  height: 100%;
+  background: linear-gradient(to bottom, #03407a, #032536);
+  z-index: -10;
+}
+
+/* Subtle Golden Cross Pattern */
+.celebrationBackground::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("/001.png"),
+    radial-gradient(circle at 50% 50%, rgba(255, 223, 80, 0.2), transparent);
+  background-size: 200px 200px, cover;
+  background-position: center, center;
+  opacity: 0.1;
+  z-index: -9;
+}
+
+/* Glowing Holy Effect */
+.celebrationBackground::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgba(65, 21, 63, 0.3),
+      transparent
+    ),
+    radial-gradient(circle at 80% 20%, rgba(34, 6, 70, 0.3), transparent),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 200px 200px, 150px 150px, 180px 180px;
+  background-repeat: no-repeat;
+  animation: holyGlow 8s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Sparkle Animation */
+@keyframes holyGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.hiddenPage {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Ensure page fades in with animation */
+.fadeInPage {
+  visibility: visible;
+  opacity: 1;
+  animation: fadeInPage 1s ease-in-out;
+}
+
+/* Modern 3D animation with smooth transitions */
+.cardAnimate {
+  animation: fadeInScale 1.2s ease-in-out;
+}
+
+/* Image with depth effect */
+.imageAnimate {
+  animation: rotate3D 1.5s ease-in-out;
+}
+
+/* Title sliding from left */
+.titleAnimateLeft {
+  animation: slideFromLeft 1.2s ease-out;
+}
+
+/* Subtitle sliding from right */
+.titleAnimateRight {
+  animation: slideFromRight 1.2s ease-out;
+}
+
+/* 3D Perspective Container */
+.celebrationBackground {
+  perspective: 1200px;
+}
+
+/* Image Swap Effect */
+.fadeOut {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fadeIn {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate3D {
+  from {
+    transform: rotateY(-60deg) scale(0.9);
+    opacity: 0.6;
+  }
+  to {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px) skewX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px) skewX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+@media (max-width: 375px) {
+  .title {
+    font-size: 150%;
+    margin: 1rem 0rem;
+  }
+}
+
+/* ✅ iPhone SE (320px) Specific Styles */
+@media (max-width: 320px) {
+  .card {
+    margin-top: 0.5rem;
+  }
+
+  .decorativeContainer {
+    width: 260px;
+    height: 260px;
+  }
+
+  .decorativeShape {
+    border-width: 4px;
+  }
+
+  .person {
+    width: 210px;
+    height: 210px;
+  }
+
+  .title {
+    font-size: 130%;
+    margin: 0.5rem 0;
+  }
+
+  .celebrationBackground::before,
+  .celebrationBackground::after {
+    background-size: 150px 150px, 120px 120px, 140px 140px;
+  }
+}
