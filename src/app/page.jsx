@@ -65,6 +65,16 @@ export default function HomePage({ params }) {
 
       {showWelcome ? (
         <div className={styles.welcomeScreen}>
+          <img
+            src="/corner-top-left.png"
+            alt="Top left decoration"
+            className={styles.cornerTopLeft}
+          />
+          <img
+            src="/corner-bottom-right.png"
+            alt="Bottom right decoration"
+            className={styles.cornerBottomRight}
+          />
           {guestName && (
             <h2 className={styles.welcomeTitleName}>🎉 {guestName} 🎉</h2>
           )}
